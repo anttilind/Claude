@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>🚀 Avaruusseikkailu</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@600;700;800&display=swap');
+:root{--space:#03081a;--accent:#f7c948;--blue:#4fc3f7;--green:#69f0ae;--white:#e8f0ff}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:'Nunito',sans-serif;background:radial-gradient(ellipse at 20% 15%,#0a1a3a 0%,#03081a 55%,#010510 100%);color:var(--white);height:100vh;width:100vw;overflow:hidden;user-select:none}
+#stars-bg{position:fixed;inset:0;pointer-events:none;z-index:0}
+.star{position:absolute;background:white;border-radius:50%;animation:twinkle var(--d,3s) ease-in-out infinite;opacity:0}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.5)}50%{opacity:var(--op,.9);transform:scale(1.2)}}
+.starb{position:absolute;border-radius:50%;background:radial-gradient(circle,#fff 0%,rgba(180,210,255,.6) 60%,transparent 100%)}
+.screen{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;transition:opacity .45s,transform .45s}
+.screen.hidden{opacity:0;pointer-events:none;transform:scale(.96)}
+#screen-start{gap:16px;text-align:center}
+.title-sub{font-size:clamp(.9rem,3.5vw,1.2rem);color:var(--blue);font-weight:800;letter-spacing:3px}
+.title-main{font-family:'Fredoka One',cursive;font-size:clamp(3rem,11vw,5.5rem);color:var(--accent);text-shadow:0 0 40px rgba(247,201,72,.7),0 4px 0 rgba(0,0,0,.5);line-height:1}
+.rocket-wrap{position:relative;width:110px;height:140px;margin:4px auto}
+.rocket-body{font-size:78px;display:block;animation:rHover 2.2s ease-in-out infinite;filter:drop-shadow(0 0 18px rgba(255,200,60,.5))}
+.flame{position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);width:26px;height:36px;background:radial-gradient(ellipse at top,#fff 0%,#f7c948 30%,#ff6b35 70%,transparent 100%);border-radius:0 0 50% 50%;animation:flicker .12s ease-in-out infinite alternate}
+@keyframes rHover{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-14px) rotate(4deg)}}
+@keyframes flicker{from{height:30px;opacity:.8}to{height:46px;opacity:1}}
+.btn-start{background:linear-gradient(135deg,#f7c948,#ff9500);color:#1a0800;font-family:'Fredoka One',cursive;font-size:clamp(1.2rem,5vw,1.7rem);padding:15px 38px;border:none;border-radius:50px;cursor:pointer;box-shadow:0 8px 28px rgba(247,201,72,.55),0 3px 0 rgba(0,0,0,.3);transition:transform .1s,box-shadow .1s;letter-spacing:.5px}
+.btn-start:active{transform:translateY(3px);box-shadow:0 3px 12px rgba(247,201,72,.4)}
+#screen-solar{padding:0;justify-content:flex-start}
+.solar-header{position:absolute;top:14px;left:0;right:0;text-align:center;z-index:20;pointer-events:none}
+.solar-title{font-family:'Fredoka One',cursive;font-size:clamp(1.2rem,5vw,1.7rem);color:var(--accent);text-shadow:0 0 20px rgba(247,201,72,.5)}
+.solar-hint{font-size:clamp(.68rem,2.6vw,.88rem);color:var(--blue);font-weight:700;opacity:.9}
+#solar-canvas{position:absolute;inset:0;z-index:15;overflow:hidden}
+.sun{position:absolute;border-radius:50%;background:radial-gradient(circle at 40% 38%,#fffde0 0%,#fff176 15%,#f7c948 35%,#ff9500 58%,#e65c00 78%,#bf360c 100%);box-shadow:inset -6px -5px 0 rgba(0,0,0,.12),0 0 50px rgba(255,210,60,.9),0 0 110px rgba(255,150,0,.55),0 0 200px rgba(255,100,0,.25);animation:sunPulse 4s ease-in-out infinite;cursor:pointer;z-index:16;transform:translate(-50%,-50%)}
+@keyframes sunPulse{0%,100%{box-shadow:inset -6px -5px 0 rgba(0,0,0,.12),0 0 50px rgba(255,210,60,.9),0 0 110px rgba(255,150,0,.55),0 0 200px rgba(255,100,0,.25)}50%{box-shadow:inset -6px -5px 0 rgba(0,0,0,.12),0 0 70px rgba(255,230,80,1),0 0 150px rgba(255,160,0,.7),0 0 260px rgba(255,100,0,.3)}}
+.orbit{position:absolute;border-radius:50%;border:1px solid rgba(140,170,240,.16);transform:translate(-50%,-50%) rotateX(72deg);pointer-events:none;z-index:14}
+.planet-obj{position:absolute;transform:translate(-50%,-50%);cursor:pointer;z-index:18;display:flex;flex-direction:column;align-items:center;gap:3px}
+.planet-obj:active .planet-sphere,.planet-obj:active .saturn-wrap{transform:scale(.88)}
+.planet-sphere{border-radius:50%;flex-shrink:0;transition:transform .15s,box-shadow .15s}
+.saturn-wrap{position:relative;display:flex;align-items:center;justify-content:center;transition:transform .15s}
+.saturn-ring-el{position:absolute;border-radius:50%;pointer-events:none;z-index:2;transform:rotateX(72deg)}
+.planet-label{font-family:'Fredoka One',cursive;font-size:clamp(.62rem,2.3vw,.82rem);color:rgba(210,228,255,.88);text-shadow:0 1px 5px rgba(0,0,0,.9);white-space:nowrap;pointer-events:none}
+.quiz-fab{position:absolute;bottom:20px;right:18px;z-index:25;background:linear-gradient(135deg,#f7c948,#ff9500);color:#1a0800;font-family:'Fredoka One',cursive;font-size:clamp(.92rem,3.8vw,1.15rem);padding:12px 20px;border:none;border-radius:50px;cursor:pointer;box-shadow:0 6px 22px rgba(247,201,72,.6),0 3px 0 rgba(0,0,0,.3);transition:transform .1s}
+.quiz-fab:active{transform:scale(.94)}
+.popup-overlay{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.74);display:flex;align-items:center;justify-content:center;padding:18px;opacity:0;pointer-events:none;transition:opacity .3s}
+.popup-overlay.show{opacity:1;pointer-events:all}
+.popup-card{background:linear-gradient(150deg,#0c1e3c,#162b50);border:2px solid rgba(79,195,247,.26);border-radius:28px;padding:24px 20px 20px;max-width:368px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 40px rgba(79,195,247,.1);transform:scale(.82);transition:transform .3s cubic-bezier(.34,1.4,.64,1);position:relative}
+.popup-overlay.show .popup-card{transform:scale(1)}
+.speak-pill{position:absolute;top:11px;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:5px;background:rgba(206,147,216,.16);border:1px solid rgba(206,147,216,.32);border-radius:20px;padding:3px 11px;font-size:.73rem;color:#ce93d8;font-weight:700;opacity:0;transition:opacity .3s;white-space:nowrap}
+.speak-pill.active{opacity:1}
+.sbar{width:3px;background:#ce93d8;border-radius:2px;animation:sBar .4s ease-in-out infinite alternate}
+.sbar:nth-child(2){animation-delay:.1s;height:8px}.sbar:nth-child(3){animation-delay:.2s;height:14px}.sbar:nth-child(4){animation-delay:.1s;height:8px}
+@keyframes sBar{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+#popup-display{display:flex;align-items:center;justify-content:center;margin:6px auto 10px;min-height:88px}
+.popup-sphere{width:82px;height:82px;border-radius:50%;box-shadow:inset -12px -9px 0 rgba(0,0,0,.38),0 4px 24px rgba(0,0,0,.5);animation:popBounce .55s cubic-bezier(.36,.07,.19,.97) both}
+.popup-saturn-wrap{position:relative;display:flex;align-items:center;justify-content:center}
+.popup-saturn-ring{position:absolute;border-radius:50%;border:4px solid rgba(210,180,120,.75);box-shadow:0 0 0 2px rgba(180,145,80,.3);pointer-events:none;z-index:2;transform:rotateX(72deg);width:130%;height:30%}
+.popup-saturn-wrap .popup-sphere{animation:popBounce .55s cubic-bezier(.36,.07,.19,.97) both}
+@keyframes popBounce{0%{transform:scale(0) rotate(-18deg)}60%{transform:scale(1.18) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
+.popup-name{font-family:'Fredoka One',cursive;font-size:clamp(1.5rem,6vw,2rem);margin-bottom:3px}
+.popup-lbl{font-size:.72rem;color:var(--blue);letter-spacing:2px;font-weight:800;text-transform:uppercase;margin-bottom:7px}
+.popup-fact{font-size:clamp(.9rem,3.8vw,1.06rem);line-height:1.65;color:var(--white);font-weight:600;margin-bottom:12px}
+.popup-fun{background:rgba(247,201,72,.1);border:1px solid rgba(247,201,72,.28);border-radius:16px;padding:10px 13px;font-size:clamp(.8rem,3.2vw,.94rem);color:var(--accent);font-weight:700;margin-bottom:16px}
+.popup-btns{display:flex;gap:9px}
+.pbtn{flex:1;padding:11px;border:none;border-radius:50px;font-family:'Fredoka One',cursive;font-size:clamp(.86rem,3.4vw,1.02rem);cursor:pointer;transition:transform .1s}
+.pbtn:active{transform:scale(.95)}.pbtn.listen{background:linear-gradient(135deg,#ce93d8,#8e24aa);color:white}.pbtn.close{background:rgba(255,255,255,.1);color:var(--white);border:1px solid rgba(255,255,255,.18)}
+#screen-quiz{gap:13px;max-width:480px;margin:0 auto;width:100%}
+.quiz-dots{display:flex;gap:8px;justify-content:center}
+.qdot{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.18);transition:background .3s,transform .3s}
+.qdot.done{background:var(--green);transform:scale(1.2)}.qdot.active{background:var(--accent);transform:scale(1.3)}
+.quiz-qbox{background:rgba(255,255,255,.05);border:2px solid rgba(79,195,247,.2);border-radius:24px;padding:20px 16px;text-align:center;width:100%}
+.quiz-emoji{font-size:46px;margin-bottom:7px;display:block}
+.quiz-q{font-family:'Fredoka One',cursive;font-size:clamp(1rem,4.5vw,1.42rem);line-height:1.4}
+.quiz-opts{display:flex;flex-direction:column;gap:8px;width:100%}
+.qopt{background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.12);border-radius:18px;padding:12px 16px;font-family:'Fredoka One',cursive;font-size:clamp(.92rem,3.8vw,1.1rem);color:var(--white);cursor:pointer;text-align:left;display:flex;align-items:center;gap:10px;transition:all .18s}
+.qopt:active{transform:scale(.98)}.qopt.correct{background:rgba(105,240,174,.2);border-color:var(--green);color:var(--green)}.qopt.wrong{background:rgba(255,100,100,.2);border-color:#ff6464;color:#ff9090}.qopt.disabled{pointer-events:none}
+.oletter{width:27px;height:27px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:.83rem;flex-shrink:0}
+.quiz-fb{font-size:clamp(.92rem,3.8vw,1.08rem);font-weight:700;text-align:center;min-height:26px;transition:all .3s}
+.quiz-fb.correct{color:var(--green)}.quiz-fb.wrong{color:#ff9090}
+#screen-end{text-align:center;gap:14px}
+.end-stars{font-size:46px;letter-spacing:8px;display:block;animation:starsPop .8s both}
+@keyframes starsPop{0%{transform:scale(0);opacity:0}60%{transform:scale(1.3)}100%{transform:scale(1);opacity:1}}
+.end-title{font-family:'Fredoka One',cursive;font-size:clamp(1.8rem,7vw,3rem);color:var(--accent);text-shadow:0 0 30px rgba(247,201,72,.55);line-height:1.1}
+.end-badge{background:linear-gradient(135deg,#162b50,#0c1e3c);border:2px solid var(--accent);border-radius:24px;padding:18px 24px;box-shadow:0 0 30px rgba(247,201,72,.2)}
+.end-badge-icon{font-size:50px;display:block;margin-bottom:6px}
+.end-badge-text{font-family:'Fredoka One',cursive;font-size:clamp(1rem,4.5vw,1.38rem);color:var(--accent)}
+.end-score{font-size:clamp(.92rem,3.8vw,1.1rem);color:var(--blue);font-weight:700}
+.btn-replay{background:linear-gradient(135deg,#f7c948,#ff9500);color:#1a0800;font-family:'Fredoka One',cursive;font-size:clamp(1rem,4vw,1.18rem);padding:13px 28px;border:none;border-radius:50px;cursor:pointer;box-shadow:0 4px 20px rgba(247,201,72,.4);transition:transform .1s;max-width:270px;width:100%}
+.btn-replay:active{transform:scale(.96)}
+#travel-overlay{position:fixed;inset:0;z-index:300;background:var(--space);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;opacity:0;pointer-events:none;transition:opacity .3s}
+#travel-overlay.show{opacity:1;pointer-events:all}
+.travel-rocket{font-size:60px;animation:tZoom 1.5s ease-in-out infinite}
+@keyframes tZoom{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.3) translateY(-18px)}}
+.travel-text{font-family:'Fredoka One',cursive;font-size:1.2rem;color:var(--blue);letter-spacing:2px}
+.travel-dots{display:flex;gap:7px}
+.tdot{width:9px;height:9px;border-radius:50%;background:var(--accent);animation:tdBounce .6s ease-in-out infinite}
+.tdot:nth-child(2){animation-delay:.2s}.tdot:nth-child(3){animation-delay:.4s}
+@keyframes tdBounce{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-9px);opacity:1}}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:200}
+.cpiece{position:absolute;border-radius:2px;animation:cFall var(--dur,3s) ease-in var(--delay,0s) forwards;top:-20px}
+@keyframes cFall{0%{transform:translateY(0) rotate(0) translateX(0);opacity:1}100%{transform:translateY(110vh) rotate(720deg) translateX(var(--drift,50px));opacity:0}}
+</style>
+</head>
+<body>
+<div id="stars-bg"></div>
+<div id="travel-overlay">
+  <div class="travel-rocket">🚀</div>
+  <div class="travel-text">MATKUSTETAAN...</div>
+  <div class="travel-dots"><div class="tdot"></div><div class="tdot"></div><div class="tdot"></div></div>
+</div>
+<div id="confetti"></div>
+<div class="screen" id="screen-start">
+  <div class="title-sub">✨ SUURI ✨</div>
+  <div class="title-main">AVARUUS-<br>SEIKKAILU</div>
+  <div class="rocket-wrap"><span class="rocket-body">🚀</span><div class="flame"></div></div>
+  <button class="btn-start" onclick="startAdventure()">🌟 Aloita seikkailu!</button>
+</div>
+<div class="screen hidden" id="screen-solar">
+  <div class="solar-header">
+    <div class="solar-title">☀️ Aurinkokunta</div>
+    <div class="solar-hint">Napauta planeettaa ja opi hauska fakta!</div>
+  </div>
+  <div id="solar-canvas"></div>
+  <button class="quiz-fab" onclick="goToQuiz()">🎮 Tietovisa!</button>
+</div>
+<div class="popup-overlay" id="popup-overlay" onclick="closePopup(event)">
+  <div class="popup-card">
+    <span class="speak-pill" id="speak-pill">
+      <div class="sbar"></div><div class="sbar"></div><div class="sbar"></div><div class="sbar"></div>
+      🔊 Puhuu...
+    </span>
+    <div id="popup-display"></div>
+    <div class="popup-name" id="popup-name"></div>
+    <div class="popup-lbl">🌟 Tiesithän?</div>
+    <div class="popup-fact" id="popup-fact"></div>
+    <div class="popup-fun" id="popup-fun"></div>
+    <div class="popup-btns">
+      <button class="pbtn listen" onclick="speakFact()">🔊 Kuuntele</button>
+      <button class="pbtn close" onclick="closePopup()">✅ Selvä!</button>
+    </div>
+  </div>
+</div>
+<div class="screen hidden" id="screen-quiz">
+  <div class="solar-title" style="margin-bottom:4px">🎮 Tietovisa!</div>
+  <div class="quiz-dots" id="quiz-dots"></div>
+  <div class="quiz-qbox"><span class="quiz-emoji" id="quiz-emoji"></span><div class="quiz-q" id="quiz-q"></div></div>
+  <div class="quiz-opts" id="quiz-opts"></div>
+  <div class="quiz-fb" id="quiz-fb"></div>
+</div>
+<div class="screen hidden" id="screen-end">
+  <span class="end-stars" id="end-stars"></span>
+  <div class="end-title">Olet nyt<br>Avaruus-<br>tutkija! 🚀</div>
+  <div class="end-badge">
+    <span class="end-badge-icon">🏅</span>
+    <div class="end-badge-text">Supertähti-tutkija</div>
+    <div class="end-score" id="end-score"></div>
+  </div>
+  <button class="btn-replay" onclick="restartGame()">🔄 Pelaa uudelleen!</button>
+</div>
+<script>
+const PLANETS=[
+  {id:'aurinko',name:'Aurinko',isSun:true,color:'#f7c948',g:'radial-gradient(circle at 40% 38%,#fffde0 0%,#fff176 15%,#f7c948 35%,#ff9500 58%,#e65c00 78%,#bf360c 100%)',glow:'0 0 50px rgba(255,210,60,.9),0 0 110px rgba(255,150,0,.55),0 0 200px rgba(255,100,0,.25)',fact:'Aurinko on niin iso, että siihen mahtuisi yli miljoona Maata. Se on itse asiassa tähti, ei planeetta.',fun:'🌡️ Auringon pinta on viisi ja puoli tuhatta astetta kuuma. Niin kuuma, että metalli höyrystyy!'},
+  {id:'merkurius',name:'Merkurius',color:'#b0b0b0',g:'radial-gradient(circle at 33% 33%,#d8d8d8,#989898 50%,#585858)',fact:'Merkurius on pienin planeetta ja lähinnä Aurinkoa. Siellä ei ole ilmaa eikä omaa kuuta.',fun:'🌡️ Merkuriuksella on yli neljäsataa astetta lämpötilaero päivän ja yön välillä!'},
+  {id:'venus',name:'Venus',color:'#d4a030',g:'radial-gradient(circle at 33% 33%,#f5e0a0,#c89030 48%,#8a6010)',fact:'Venus on kuumin planeetta, jopa kuumempi kuin Merkurius, vaikka se on kauempana Auringosta.',fun:'🌀 Venuksella vuosi kestää lyhyemmän kuin yksi päivä. Se pyörii todella hitaasti!'},
+  {id:'maa',name:'Maa',color:'#4fc3f7',g:'radial-gradient(circle at 33% 33%,#8ecae6,#1976d2 32%,#0d47a1 58%,#0a2a5e 80%),radial-gradient(circle at 60% 36%,rgba(46,125,50,.9) 0%,transparent 26%),radial-gradient(circle at 30% 64%,rgba(46,120,46,.8) 0%,transparent 20%)',fact:'Maa on ainoa tunnettu planeetta, jossa on elämää. Seitsemänkymmentä prosenttia sen pinnasta on vettä.',fun:'🌊 Maapallolla on yksi kuu, mutta Jupiterilla niitä on yli yhdeksänkymmentä!'},
+  {id:'mars',name:'Mars',color:'#e53935',g:'radial-gradient(circle at 33% 33%,#f49878,#bf3a28 44%,#7a1a10)',fact:'Mars on punainen planeetta, koska sen maaperässä on paljon rautaoksidia eli ruostetta.',fun:'🏔️ Marsin Olympus Mons on kolme kertaa Mount Everestiä korkeampi tulivuori!'},
+  {id:'jupiter',name:'Jupiter',color:'#ff9500',g:'repeating-linear-gradient(168deg,#e8c090 0px,#d49060 9px,#b87040 15px,#dfa870 22px,#a05828 30px,#d49060 37px)',fact:'Jupiter on aurinkokuntamme suurin planeetta. Se on niin iso, että kaikki muut planeetat mahtuisivat sen sisään.',fun:'🌀 Jupiterilla on myrsky, joka on kestänyt yli kolmesataa vuotta. Se on maapallon kokoinen!'},
+  {id:'saturnus',name:'Saturnus',saturn:true,color:'#e0c060',g:'radial-gradient(circle at 33% 33%,#f5e8b0,#c8a840 45%,#886e18)',ringColor:'rgba(210,180,120,.75)',ringColor2:'rgba(180,145,80,.3)',fact:'Saturnuksella on upeat renkaat, jotka koostuvat jääpalaista ja kivistä.',fun:'🏊 Saturnus on niin kevyt, että se kelluisi vedessä, jos löytäisi tarpeeksi ison ameen!'},
+  {id:'uranus',name:'Uranus',color:'#80deea',g:'radial-gradient(circle at 33% 33%,#ccf0ff,#58c8d8 44%,#1a7088)',fact:'Uranus on ainoa planeetta, joka pyörii kyljellään, kuin kiekkona Aurinkoa kiertäessään.',fun:'❄️ Uranus on jättiläinen jäämöykky. Sen lämpötila on miinus kaksisataakaksikymmentäneljä astetta!'},
+  {id:'neptunus',name:'Neptunus',color:'#5c6bc0',g:'radial-gradient(circle at 33% 33%,#8898f0,#2848c8 44%,#0f2080)',fact:'Neptunus on kauimpana Auringosta. Siellä puhaltelevat aurinkokuntamme voimakkaimmat tuulet.',fun:'💨 Neptunus-myrskyn tuulet puhaltavat yli kaksituhatta kilometriä tunnissa!'},
+  {id:'pluto',name:'Pluto',color:'#c8a878',g:'radial-gradient(circle at 33% 33%,#e0c8a0,#b08858 48%,#705030)',fact:'Pluto on pienoisplaneetta aurinkokuntamme reunalla. Se on pienempi kuin Kuumme!',fun:'🌑 Pluto löydettiin vuonna 1930. Yhdellä kierroksella Auringon ympäri menee 248 vuotta!'},
+];
+const QUIZ=[
+  {emoji:'🪐',q:'Millä planeetalla on upeat renkaat?',opts:['Jupiterilla','Saturnuksella','Maalla','Marsilla'],c:1,ex:'Oikein! Saturnuksella on kauniit renkaat jäästä ja kivistä! 🪐'},
+  {emoji:'🔴',q:'Miksi Mars on punainen?',opts:['Se on tulessa','Siellä on paljon ruostetta','Se on hyvin kuuma','Se on kirsikkapunainen'],c:1,ex:'Juuri niin! Marsin maaperässä on rautaoksidia eli ruostetta! 🦀'},
+  {emoji:'☀️',q:'Mikä on aurinkokuntamme suurin tähti?',opts:['Maa','Jupiter','Aurinko','Kuu'],c:2,ex:'Aivan! Aurinko on niin suuri, että siihen mahtuisi miljoona Maata! ☀️'},
+  {emoji:'🚀',q:'Millä planeetalla ihmiset asuvat?',opts:['Marsilla','Venuksella','Maalla','Kuulla'],c:2,ex:'Tietysti Maalla! Se on ainoa planeetta, jossa tiedämme olevan elämää! 🌍'},
+  {emoji:'🌀',q:'Mikä on aurinkokuntamme suurin planeetta?',opts:['Saturnus','Uranus','Neptunus','Jupiter'],c:3,ex:'Oikein! Jupiter on niin iso, että kaikki muut planeetat mahtuisivat sen sisään! 🌀'},
+];
+let visited=new Set(),currentPlanet=null,qIdx=0,qScore=0;
+const synth=window.speechSynthesis;let cachedVoice=null;
+function makeStars(){const bg=document.getElementById('stars-bg');for(let i=0;i<180;i++){const s=document.createElement('div');s.className='star';const sz=Math.random()*2.5+.5;s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${sz}px;height:${sz}px;--d:${2+Math.random()*4}s;--op:${.35+Math.random()*.65};animation-delay:${Math.random()*7}s`;bg.appendChild(s);}for(let i=0;i<25;i++){const s=document.createElement('div');s.className='starb';const sz=Math.random()*4+2;s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${sz}px;height:${sz}px;opacity:${.5+Math.random()*.5}`;bg.appendChild(s);}}
+function clamp(mn,v,mx){return Math.max(mn,Math.min(mx,v));}
+function buildSolar(){const canvas=document.getElementById('solar-canvas');canvas.innerHTML='';const W=window.innerWidth,H=window.innerHeight,topPad=70,botPad=60,availH=H-topPad-botPad;const sunR=clamp(30,Math.min(W,availH)*.10,72);const sunX=sunR+W*.04,sunY=topPad+sunR+availH*.02;const sun=document.createElement('div');sun.className='sun';sun.style.cssText=`width:${sunR*2}px;height:${sunR*2}px;left:${sunX}px;top:${sunY}px;`;sun.onclick=()=>openPlanet(PLANETS[0]);canvas.appendChild(sun);sunLabel(canvas,sunX,sunY+sunR*2+4,'aurinko','Aurinko');const pf=Math.sin(72*Math.PI/180),maxRx=W-sunX-16,maxRy=availH*.52,count=PLANETS.length-1,planets=PLANETS.slice(1);const sizeFracs=[0.28,0.38,0.44,0.34,0.72,0.60,0.50,0.40,0.22,0.16];const angles=[38,28,-22,22,-28,18,-14,10,6,4];planets.forEach((p,i)=>{const t=(i+1)/(count+0.5),orx=maxRx*t,ory=maxRy*t,ang=angles[i]*Math.PI/180,sz=clamp(10,sunR*sizeFracs[i],sunR*1.1);const orb=document.createElement('div');orb.className='orbit';orb.style.cssText=`width:${orx*2}px;height:${ory*2*pf}px;left:${sunX}px;top:${sunY}px;`;canvas.appendChild(orb);const px=sunX+orx*Math.cos(ang),py=sunY+ory*Math.sin(ang)*pf;const cpx=clamp(sz+4,px,W-sz-4),cpy=clamp(topPad+sz+4,py,H-botPad-sz-20);const wrap=document.createElement('div');wrap.className='planet-obj';wrap.id='pobj-'+p.id;wrap.style.cssText=`left:${cpx}px;top:${cpy}px;`;wrap.onclick=()=>openPlanet(p);if(p.saturn){const sw=document.createElement('div');sw.className='saturn-wrap';const sphere=document.createElement('div');sphere.className='planet-sphere';sphere.style.cssText=`width:${sz}px;height:${sz}px;background:${p.g};box-shadow:inset -${sz*.09}px -${sz*.08}px 0 rgba(0,0,0,.4),0 4px 16px rgba(0,0,0,.5);`;const ring=document.createElement('div');ring.className='saturn-ring-el';const rw=sz*1.7,rh=sz*.33;ring.style.cssText=`width:${rw}px;height:${rh}px;border:${clamp(2,sz*.04,4)}px solid ${p.ringColor};box-shadow:0 0 0 ${clamp(1,sz*.025,3)}px ${p.ringColor2};`;sw.appendChild(ring);sw.appendChild(sphere);wrap.appendChild(sw);}else{const sphere=document.createElement('div');sphere.className='planet-sphere';const si=sz*.09;sphere.style.cssText=`width:${sz}px;height:${sz}px;background:${p.g};box-shadow:inset -${si}px -${si*.9}px 0 rgba(0,0,0,.38),0 4px 16px rgba(0,0,0,.45)${p.glow?','+p.glow:''};`;wrap.appendChild(sphere);}const lbl=document.createElement('div');lbl.className='planet-label';lbl.id='lbl-'+p.id;lbl.textContent=visited.has(p.id)?p.name+' ✅':p.name;wrap.appendChild(lbl);canvas.appendChild(wrap);});}
+function sunLabel(canvas,x,y,id,name){const l=document.createElement('div');l.id='lbl-'+id;l.style.cssText=`position:absolute;left:${x}px;top:${y}px;transform:translateX(-50%);font-family:'Fredoka One',cursive;font-size:clamp(.65rem,2.4vw,.85rem);color:rgba(247,201,72,.9);text-shadow:0 1px 4px rgba(0,0,0,.8);white-space:nowrap;z-index:18;pointer-events:none;`;l.textContent=visited.has(id)?name+' ✅':name;canvas.appendChild(l);}
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');}
+function travel(cb){const o=document.getElementById('travel-overlay');o.classList.add('show');setTimeout(()=>{o.classList.remove('show');cb();},1700);}
+function startAdventure(){travel(()=>{buildSolar();showScreen('screen-solar');});}
+function goToQuiz(){travel(()=>{startQuiz();showScreen('screen-quiz');});}
+function openPlanet(p){currentPlanet=p;const disp=document.getElementById('popup-display');if(p.saturn){disp.innerHTML=`<div class="popup-saturn-wrap"><div class="popup-sphere" style="background:${p.g};"></div><div class="popup-saturn-ring"></div></div>`;}else if(p.isSun){disp.innerHTML=`<div class="popup-sphere" style="background:${p.g};box-shadow:inset -12px -9px 0 rgba(0,0,0,.12),${p.glow};"></div>`;}else{disp.innerHTML=`<div class="popup-sphere" style="background:${p.g};"></div>`;}document.getElementById('popup-name').textContent=p.name;document.getElementById('popup-name').style.color=p.color;document.getElementById('popup-fact').textContent=p.fact;document.getElementById('popup-fun').textContent=p.fun;document.getElementById('popup-overlay').classList.add('show');visited.add(p.id);const lbl=document.getElementById('lbl-'+p.id);if(lbl)lbl.textContent=p.name+' ✅';}
+function closePopup(e){if(e&&e.target!==document.getElementById('popup-overlay'))return;document.getElementById('popup-overlay').classList.remove('show');stopSpeech();}
+function getBestVoice(){if(cachedVoice)return cachedVoice;const vs=synth.getVoices();const tests=[v=>v.name.toLowerCase().includes('satu'),v=>v.lang==='fi-FI'&&v.localService,v=>v.lang==='fi-FI',v=>v.lang.startsWith('fi')];for(const t of tests){const f=vs.find(t);if(f){cachedVoice=f;return f;}}return null;}
+function speakText(text){stopSpeech();const u=new SpeechSynthesisUtterance(text);u.lang='fi-FI';u.rate=0.82;u.pitch=1.05;u.volume=1;const v=getBestVoice();if(v)u.voice=v;const pill=document.getElementById('speak-pill');u.onstart=()=>pill&&pill.classList.add('active');u.onend=u.onerror=()=>pill&&pill.classList.remove('active');synth.speak(u);}
+function speakFact(){if(!currentPlanet)return;const clean=t=>t.replace(/[\u{1F300}-\u{1FAFF}]/gu,'').replace(/\s+/g,' ').trim();speakText(`${currentPlanet.name}. ${clean(currentPlanet.fact)} ... ${clean(currentPlanet.fun)}`);}
+function stopSpeech(){synth.cancel();const p=document.getElementById('speak-pill');if(p)p.classList.remove('active');}
+function startQuiz(){qIdx=0;qScore=0;const dots=document.getElementById('quiz-dots');dots.innerHTML='';QUIZ.forEach((_,i)=>{const d=document.createElement('div');d.className='qdot'+(i===0?' active':'');d.id='qd'+i;dots.appendChild(d);});loadQ();}
+function loadQ(){const q=QUIZ[qIdx];document.getElementById('quiz-emoji').textContent=q.emoji;document.getElementById('quiz-q').textContent=q.q;document.getElementById('quiz-fb').textContent='';document.getElementById('quiz-fb').className='quiz-fb';const opts=document.getElementById('quiz-opts');opts.innerHTML='';['A','B','C','D'].forEach((l,i)=>{const b=document.createElement('button');b.className='qopt';b.innerHTML=`<span class="oletter">${l}</span>${q.opts[i]}`;b.onclick=()=>answerQ(i,b);opts.appendChild(b);});}
+function answerQ(idx,btn){const q=QUIZ[qIdx];document.querySelectorAll('.qopt').forEach(b=>b.classList.add('disabled'));const fb=document.getElementById('quiz-fb');if(idx===q.c){btn.classList.add('correct');fb.textContent=q.ex;fb.className='quiz-fb correct';qScore++;}else{btn.classList.add('wrong');document.querySelectorAll('.qopt')[q.c].classList.add('correct');fb.textContent='😅 Ei ihan, mutta nyt tiedät vastauksen!';fb.className='quiz-fb wrong';}const d=document.getElementById('qd'+qIdx);if(d){d.classList.remove('active');d.classList.add('done');}setTimeout(()=>{qIdx++;if(qIdx<QUIZ.length){const nd=document.getElementById('qd'+qIdx);if(nd)nd.classList.add('active');loadQ();}else{travel(()=>showEnd());}},2200);}
+function showEnd(){showScreen('screen-end');document.getElementById('end-stars').textContent=qScore>=5?'⭐⭐⭐':qScore>=3?'⭐⭐':'⭐';document.getElementById('end-score').textContent=`Oikein ${qScore} / ${QUIZ.length} kysymystä!`;launchConfetti();setTimeout(()=>speakText(`Onnittelut! Olet nyt avaruustutkija! Sait oikein ${qScore} vastausta viidestä.`),900);}
+function launchConfetti(){const c=document.getElementById('confetti');c.innerHTML='';const cols=['#f7c948','#ff6eb4','#4fc3f7','#69f0ae','#ce93d8','#ff9500'];for(let i=0;i<70;i++){const p=document.createElement('div');p.className='cpiece';p.style.cssText=`left:${Math.random()*100}%;background:${cols[~~(Math.random()*cols.length)]};--dur:${2+Math.random()*2}s;--delay:${Math.random()*1.5}s;--drift:${(Math.random()-.5)*220}px;width:${6+Math.random()*8}px;height:${6+Math.random()*8}px;border-radius:${Math.random()>.5?'50%':'2px'};`;c.appendChild(p);}setTimeout(()=>c.innerHTML='',5500);}
+function restartGame(){visited=new Set();stopSpeech();travel(()=>{buildSolar();showScreen('screen-solar');});}
+makeStars();
+window.addEventListener('resize',()=>{if(!document.getElementById('screen-solar').classList.contains('hidden'))buildSolar();});
+if(synth.onvoiceschanged!==undefined)synth.onvoiceschanged=()=>{cachedVoice=null;getBestVoice();};
+synth.getVoices();
+</script>
+</body>
+</html>
