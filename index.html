@@ -6,7 +6,7 @@
 <title>🚀 Avaruusseikkailu</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@600;700;800&display=swap');
- 
+
 :root {
   --space: #03081a;
   --accent: #f7c948;
@@ -14,9 +14,9 @@
   --green: #69f0ae;
   --white: #e8f0ff;
 }
- 
+
 * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
- 
+
 body {
   font-family: 'Nunito', sans-serif;
   background: radial-gradient(ellipse at 20% 15%, #0a1a3a 0%, #03081a 55%, #010510 100%);
@@ -25,7 +25,7 @@ body {
   overflow: hidden;
   user-select: none;
 }
- 
+
 /* ── STARFIELD ── */
 #stars-bg { position:fixed; inset:0; pointer-events:none; z-index:0; }
 .star {
@@ -40,7 +40,7 @@ body {
   position:absolute; border-radius:50%;
   background: radial-gradient(circle, #fff 0%, rgba(180,210,255,.6) 60%, transparent 100%);
 }
- 
+
 /* ── SCREENS ── */
 .screen {
   position:fixed; inset:0; z-index:10;
@@ -50,7 +50,7 @@ body {
   transition: opacity .45s, transform .45s;
 }
 .screen.hidden { opacity:0; pointer-events:none; transform:scale(.96); }
- 
+
 /* ═══════════════ SCREEN 1 — START ═══════════════ */
 #screen-start { gap:16px; text-align:center; }
 .title-sub { font-size:clamp(.9rem,3.5vw,1.2rem); color:var(--blue); font-weight:800; letter-spacing:3px; }
@@ -74,7 +74,7 @@ body {
   transition:transform .1s,box-shadow .1s; letter-spacing:.5px;
 }
 .btn-start:active { transform:translateY(3px); box-shadow:0 3px 12px rgba(247,201,72,.4); }
- 
+
 /* ═══════════════ SCREEN 2 — PLANET GRID ═══════════════ */
 #screen-planets {
   gap: 10px;
@@ -88,7 +88,7 @@ body {
   text-align:center;
 }
 .planets-hint { font-size:clamp(.68rem,2.6vw,.88rem); color:var(--blue); font-weight:700; opacity:.9; text-align:center; }
- 
+
 .planets-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -96,7 +96,7 @@ body {
   width: 100%;
   max-width: 420px;
 }
- 
+
 .planet-btn {
   background: rgba(255,255,255,.05);
   border: 2px solid rgba(255,255,255,.10);
@@ -118,7 +118,7 @@ body {
   font-size:13px; display:none;
 }
 .planet-btn.visited .visited-check { display:block; }
- 
+
 /* CSS planet sphere inside button */
 .btn-sphere {
   border-radius: 50%;
@@ -135,14 +135,14 @@ body {
   pointer-events: none; z-index: 2;
   transform: rotateX(68deg);
 }
- 
+
 .planet-btn-name {
   font-family:'Fredoka One',cursive;
   font-size: clamp(.72rem,3vw,.92rem);
   color: var(--white);
   text-align: center;
 }
- 
+
 .quiz-fab {
   position:absolute; bottom:20px; right:18px; z-index:25;
   background:linear-gradient(135deg,#f7c948,#ff9500); color:#1a0800;
@@ -152,7 +152,7 @@ body {
   transition:transform .1s;
 }
 .quiz-fab:active { transform:scale(.94); }
- 
+
 /* ═══════════════ POPUP ═══════════════ */
 .popup-overlay {
   position:fixed; inset:0; z-index:100;
@@ -170,7 +170,7 @@ body {
   transform:scale(.82); transition:transform .3s cubic-bezier(.34,1.4,.64,1); position:relative;
 }
 .popup-overlay.show .popup-card { transform:scale(1); }
- 
+
 .speak-pill {
   position:absolute; top:11px; left:50%; transform:translateX(-50%);
   display:inline-flex; align-items:center; gap:5px;
@@ -183,7 +183,7 @@ body {
 .sbar { width:3px; background:#ce93d8; border-radius:2px; animation:sBar .4s ease-in-out infinite alternate; }
 .sbar:nth-child(2){animation-delay:.1s;height:8px}.sbar:nth-child(3){animation-delay:.2s;height:14px}.sbar:nth-child(4){animation-delay:.1s;height:8px}
 @keyframes sBar{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
- 
+
 #popup-display { display:flex; align-items:center; justify-content:center; margin:6px auto 10px; min-height:88px; }
 .popup-sphere {
   width:82px; height:82px; border-radius:50%;
@@ -200,7 +200,7 @@ body {
 }
 .popup-saturn-wrap .popup-sphere { animation:popBounce .55s cubic-bezier(.36,.07,.19,.97) both; }
 @keyframes popBounce{0%{transform:scale(0) rotate(-18deg)}60%{transform:scale(1.18) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
- 
+
 .popup-name { font-family:'Fredoka One',cursive; font-size:clamp(1.5rem,6vw,2rem); margin-bottom:3px; }
 .popup-lbl  { font-size:.72rem; color:var(--blue); letter-spacing:2px; font-weight:800; text-transform:uppercase; margin-bottom:7px; }
 .popup-fact { font-size:clamp(.9rem,3.8vw,1.06rem); line-height:1.65; color:var(--white); font-weight:600; margin-bottom:12px; }
@@ -210,7 +210,7 @@ body {
 .pbtn:active{transform:scale(.95)}
 .pbtn.listen{background:linear-gradient(135deg,#ce93d8,#8e24aa);color:white}
 .pbtn.close{background:rgba(255,255,255,.1);color:var(--white);border:1px solid rgba(255,255,255,.18)}
- 
+
 /* ═══════════════ SCREEN 3 — QUIZ ═══════════════ */
 #screen-quiz { gap:13px; max-width:480px; margin:0 auto; width:100%; }
 .quiz-dots { display:flex; gap:8px; justify-content:center; }
@@ -225,7 +225,7 @@ body {
 .oletter{width:27px;height:27px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:.83rem;flex-shrink:0}
 .quiz-fb{font-size:clamp(.92rem,3.8vw,1.08rem);font-weight:700;text-align:center;min-height:26px;transition:all .3s}
 .quiz-fb.correct{color:var(--green)}.quiz-fb.wrong{color:#ff9090}
- 
+
 /* ═══════════════ SCREEN 4 — END ═══════════════ */
 #screen-end{text-align:center;gap:14px}
 .end-stars{font-size:46px;letter-spacing:8px;display:block;animation:starsPop .8s both}
@@ -237,7 +237,7 @@ body {
 .end-score{font-size:clamp(.92rem,3.8vw,1.1rem);color:var(--blue);font-weight:700}
 .btn-replay{background:linear-gradient(135deg,#f7c948,#ff9500);color:#1a0800;font-family:'Fredoka One',cursive;font-size:clamp(1rem,4vw,1.18rem);padding:13px 28px;border:none;border-radius:50px;cursor:pointer;box-shadow:0 4px 20px rgba(247,201,72,.4);transition:transform .1s;max-width:270px;width:100%}
 .btn-replay:active{transform:scale(.96)}
- 
+
 /* ── TRAVEL ── */
 #travel-overlay{position:fixed;inset:0;z-index:300;background:var(--space);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;opacity:0;pointer-events:none;transition:opacity .3s}
 #travel-overlay.show{opacity:1;pointer-events:all}
@@ -248,7 +248,7 @@ body {
 .tdot{width:9px;height:9px;border-radius:50%;background:var(--accent);animation:tdBounce .6s ease-in-out infinite}
 .tdot:nth-child(2){animation-delay:.2s}.tdot:nth-child(3){animation-delay:.4s}
 @keyframes tdBounce{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-9px);opacity:1}}
- 
+
 /* ── CONFETTI ── */
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:200}
 .cpiece{position:absolute;border-radius:2px;animation:cFall var(--dur,3s) ease-in var(--delay,0s) forwards;top:-20px}
@@ -256,7 +256,7 @@ body {
 </style>
 </head>
 <body>
- 
+
 <div id="stars-bg"></div>
 <div id="travel-overlay">
   <div class="travel-rocket">🚀</div>
@@ -264,7 +264,7 @@ body {
   <div class="travel-dots"><div class="tdot"></div><div class="tdot"></div><div class="tdot"></div></div>
 </div>
 <div id="confetti"></div>
- 
+
 <!-- SCREEN 1 -->
 <div class="screen" id="screen-start">
   <div class="title-sub">✨ SUURI ✨</div>
@@ -272,7 +272,7 @@ body {
   <div class="rocket-wrap"><span class="rocket-body">🚀</span><div class="flame"></div></div>
   <button class="btn-start" onclick="startAdventure()">🌟 Aloita seikkailu!</button>
 </div>
- 
+
 <!-- SCREEN 2 -->
 <div class="screen hidden" id="screen-planets">
   <div class="planets-title">🪐 Aurinkokunta</div>
@@ -280,7 +280,7 @@ body {
   <div class="planets-grid" id="planets-grid"></div>
   <button class="quiz-fab" onclick="goToQuiz()">🎮 Tietovisa!</button>
 </div>
- 
+
 <!-- POPUP -->
 <div class="popup-overlay" id="popup-overlay" onclick="closePopup(event)">
   <div class="popup-card">
@@ -299,7 +299,7 @@ body {
     </div>
   </div>
 </div>
- 
+
 <!-- SCREEN 3 -->
 <div class="screen hidden" id="screen-quiz">
   <div class="solar-title" style="margin-bottom:4px">🎮 Tietovisa!</div>
@@ -308,7 +308,7 @@ body {
   <div class="quiz-opts" id="quiz-opts"></div>
   <div class="quiz-fb"   id="quiz-fb"></div>
 </div>
- 
+
 <!-- SCREEN 4 -->
 <div class="screen hidden" id="screen-end">
   <span class="end-stars" id="end-stars"></span>
@@ -320,7 +320,7 @@ body {
   </div>
   <button class="btn-replay" onclick="restartGame()">🔄 Pelaa uudelleen!</button>
 </div>
- 
+
 <script>
 /* ═══════════ DATA ═══════════ */
 const PLANETS = [
@@ -367,7 +367,7 @@ const PLANETS = [
     fact:'Pluto on pienoisplaneetta aurinkokuntamme reunalla. Se on pienempi kuin Kuumme!',
     fun:'🌑 Pluto löydettiin vuonna 1930. Yhdellä kierroksella Auringon ympäri menee 248 vuotta!' },
 ];
- 
+
 const QUIZ = [
   { emoji:'🪐', q:'Millä planeetalla on upeat renkaat?', opts:['Jupiterilla','Saturnuksella','Maalla','Marsilla'], c:1, ex:'Oikein! Saturnuksella on kauniit renkaat jäästä ja kivistä! 🪐' },
   { emoji:'🔴', q:'Miksi Mars on punainen?', opts:['Se on tulessa','Siellä on paljon ruostetta','Se on hyvin kuuma','Se on kirsikkapunainen'], c:1, ex:'Juuri niin! Marsin maaperässä on raustaoksidia eli ruostetta! 🦀' },
@@ -375,13 +375,13 @@ const QUIZ = [
   { emoji:'🚀', q:'Millä planeetalla ihmiset asuvat?', opts:['Marsilla','Venuksella','Maalla','Kuulla'], c:2, ex:'Tietysti Maalla! Se on ainoa planeetta, jossa tiedämme olevan elämää! 🌍' },
   { emoji:'🌀', q:'Mikä on aurinkokuntamme suurin planeetta?', opts:['Saturnus','Uranus','Neptunus','Jupiter'], c:3, ex:'Oikein! Jupiter on niin iso, että kaikki muut planeetat mahtuisivat sen sisään! 🌀' },
 ];
- 
+
 /* ═══════════ STATE ═══════════ */
 let visited = new Set(), currentPlanet = null;
 let qIdx = 0, qScore = 0;
 const synth = window.speechSynthesis;
 let cachedVoice = null;
- 
+
 /* ═══════════ STARS ═══════════ */
 function makeStars() {
   const bg = document.getElementById('stars-bg');
@@ -400,7 +400,7 @@ function makeStars() {
     bg.appendChild(s);
   }
 }
- 
+
 /* ═══════════ PLANET GRID ═══════════ */
 function buildGrid() {
   const grid = document.getElementById('planets-grid');
@@ -435,13 +435,13 @@ function buildGrid() {
     grid.appendChild(btn);
   });
 }
- 
+
 /* ═══════════ NAVIGATION ═══════════ */
 function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');}
 function travel(cb){const o=document.getElementById('travel-overlay');o.classList.add('show');setTimeout(()=>{o.classList.remove('show');cb();},1700);}
 function startAdventure(){travel(()=>{buildGrid();showScreen('screen-planets');});}
 function goToQuiz(){travel(()=>{startQuiz();showScreen('screen-quiz');});}
- 
+
 /* ═══════════ POPUP ═══════════ */
 function openPlanet(p){
   currentPlanet=p;
@@ -467,7 +467,7 @@ function closePopup(e){
   document.getElementById('popup-overlay').classList.remove('show');
   stopSpeech();
 }
- 
+
 /* ═══════════ SPEECH ═══════════ */
 function getBestVoice(){
   if(cachedVoice)return cachedVoice;
@@ -492,7 +492,7 @@ function speakFact(){
   speakText(`${currentPlanet.name}. ${clean(currentPlanet.fact)} ... ${clean(currentPlanet.fun)}`);
 }
 function stopSpeech(){synth.cancel();const p=document.getElementById('speak-pill');if(p)p.classList.remove('active');}
- 
+
 /* ═══════════ QUIZ ═══════════ */
 function startQuiz(){
   qIdx=0;qScore=0;
@@ -519,7 +519,7 @@ function answerQ(idx,btn){
   if(d){d.classList.remove('active');d.classList.add('done');}
   setTimeout(()=>{qIdx++;if(qIdx<QUIZ.length){const nd=document.getElementById('qd'+qIdx);if(nd)nd.classList.add('active');loadQ();}else{travel(()=>showEnd());}},2200);
 }
- 
+
 /* ═══════════ END ═══════════ */
 function showEnd(){
   showScreen('screen-end');
@@ -535,7 +535,7 @@ function launchConfetti(){
   setTimeout(()=>c.innerHTML='',5500);
 }
 function restartGame(){visited=new Set();stopSpeech();travel(()=>{buildGrid();showScreen('screen-planets');});}
- 
+
 /* ═══════════ INIT ═══════════ */
 makeStars();
 window.addEventListener('resize',()=>{if(!document.getElementById('screen-planets').classList.contains('hidden'))buildGrid();});
