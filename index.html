@@ -45,11 +45,16 @@ body {
 .screen {
   position:fixed; inset:0; z-index:10;
   display:flex; flex-direction:column;
-  align-items:center; justify-content:center;
+  align-items:center;
   padding:20px;
-  transition: opacity .45s, transform .45s;
+  overflow-y:auto;
+  transition: opacity .45s, transform .45s, visibility 0s;
 }
-.screen.hidden { opacity:0; pointer-events:none; transform:scale(.96); }
+.screen.hidden { opacity:0; visibility:hidden; pointer-events:none; transform:scale(.96); transition: opacity .45s, transform .45s, visibility 0s .45s; }
+/* auto-marginaalit keskittävät sisällön, mutta matalalla ruudulla yläosaan pääsee vierittämällä */
+.screen { justify-content:flex-start; }
+.screen > :first-child { margin-top:auto; }
+.screen > :last-child, .planets-grid { margin-bottom:auto; }
 
 /* ═══════════════ SCREEN 1 — START ═══════════════ */
 #screen-start { gap:16px; text-align:center; }
@@ -78,7 +83,6 @@ body {
 /* ═══════════════ SCREEN 2 — PLANET GRID ═══════════════ */
 #screen-planets {
   gap: 10px;
-  justify-content: center;
   padding: 16px 14px 14px;
   overflow-y: auto;
 }
@@ -157,15 +161,16 @@ body {
 .popup-overlay {
   position:fixed; inset:0; z-index:100;
   background:rgba(0,0,0,.74);
-  display:flex; align-items:center; justify-content:center; padding:18px;
-  opacity:0; pointer-events:none; transition:opacity .3s;
+  display:flex; padding:18px;
+  opacity:0; visibility:hidden; pointer-events:none; transition:opacity .3s, visibility 0s .3s;
+  overflow-y:auto;
 }
-.popup-overlay.show { opacity:1; pointer-events:all; }
+.popup-overlay.show { opacity:1; visibility:visible; pointer-events:all; transition:opacity .3s, visibility 0s; }
 .popup-card {
   background:linear-gradient(150deg,#0c1e3c,#162b50);
   border:2px solid rgba(79,195,247,.26);
   border-radius:28px; padding:24px 20px 20px;
-  max-width:368px; width:100%; text-align:center;
+  max-width:368px; width:100%; margin:auto; text-align:center;
   box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 40px rgba(79,195,247,.1);
   transform:scale(.82); transition:transform .3s cubic-bezier(.34,1.4,.64,1); position:relative;
 }
@@ -302,7 +307,7 @@ body {
 
 <!-- SCREEN 3 -->
 <div class="screen hidden" id="screen-quiz">
-  <div class="solar-title" style="margin-bottom:4px">🎮 Tietovisa!</div>
+  <div class="planets-title" style="margin-bottom:4px">🎮 Tietovisa!</div>
   <div class="quiz-dots" id="quiz-dots"></div>
   <div class="quiz-qbox"><span class="quiz-emoji" id="quiz-emoji"></span><div class="quiz-q" id="quiz-q"></div></div>
   <div class="quiz-opts" id="quiz-opts"></div>
@@ -332,23 +337,23 @@ const PLANETS = [
   { id:'merkurius', name:'Merkurius', color:'#b0b0b0',
     g:'radial-gradient(circle at 33% 33%, #d8d8d8, #989898 50%, #585858)',
     fact:'Merkurius on pienin planeetta ja lähinnä Aurinkoa. Siellä ei ole ilmaa eikä omaa kuuta.',
-    fun:'🌡️ Merkuriuksella on yli neljäsataa astetta lämpötilaero päivän ja yön välillä!' },
+    fun:'🌡️ Merkuriuksella on noin kuusisataa astetta lämpötilaero päivän ja yön välillä!' },
   { id:'venus', name:'Venus', color:'#d4a030',
     g:'radial-gradient(circle at 33% 33%, #f5e0a0, #c89030 48%, #8a6010)',
     fact:'Venus on kuumin planeetta, jopa kuumempi kuin Merkurius, vaikka se on kauempana Auringosta.',
     fun:'🌀 Venuksella vuosi kestää lyhyemmän kuin yksi päivä. Se pyörii todella hitaasti!' },
   { id:'maa', name:'Maa', color:'#4fc3f7',
-    g:'radial-gradient(circle at 33% 33%, #8ecae6, #1976d2 32%, #0d47a1 58%, #0a2a5e 80%), radial-gradient(circle at 60% 36%, rgba(46,125,50,.9) 0%, transparent 26%), radial-gradient(circle at 30% 64%, rgba(46,120,46,.8) 0%, transparent 20%), radial-gradient(circle at 52% 66%, rgba(215,185,140,.5) 0%, transparent 14%)',
+    g:'radial-gradient(circle at 60% 36%, rgba(46,125,50,.9) 0%, transparent 26%), radial-gradient(circle at 30% 64%, rgba(46,120,46,.8) 0%, transparent 20%), radial-gradient(circle at 52% 66%, rgba(215,185,140,.5) 0%, transparent 14%), radial-gradient(circle at 33% 33%, #8ecae6, #1976d2 32%, #0d47a1 58%, #0a2a5e 80%)',
     fact:'Maa on ainoa tunnettu planeetta, jossa on elämää. Seitsemänkymmentä prosenttia sen pinnasta on vettä.',
     fun:'🌊 Maapallolla on yksi kuu, mutta Jupiterilla niitä on yli yhdeksänkymmentä!' },
   { id:'mars', name:'Mars', color:'#e53935',
-    g:'radial-gradient(circle at 33% 33%, #f49878, #bf3a28 44%, #7a1a10), radial-gradient(circle at 56% 44%, rgba(120,55,30,.65) 0%, transparent 30%)',
+    g:'radial-gradient(circle at 56% 44%, rgba(120,55,30,.65) 0%, transparent 30%), radial-gradient(circle at 33% 33%, #f49878, #bf3a28 44%, #7a1a10)',
     fact:'Mars on punainen planeetta, koska sen maaperässä on paljon rautaoksidia eli ruostetta.',
-    fun:'🏔️ Marsin Olympus Mons on kolme kertaa Mount Everestiä korkeampi tulivuori!' },
+    fun:'🏔️ Marsin Olympus Mons on tulivuori, joka on noin kaksi ja puoli kertaa Mount Everestin korkuinen!' },
   { id:'jupiter', name:'Jupiter', color:'#ff9500',
     g:'repeating-linear-gradient(168deg, #e8c090 0px, #d49060 9px, #b87040 15px, #dfa870 22px, #a05828 30px, #d49060 37px)',
     fact:'Jupiter on aurinkokuntamme suurin planeetta. Se on niin iso, että kaikki muut planeetat mahtuisivat sen sisään.',
-    fun:'🌀 Jupiterilla on myrsky, joka on kestänyt yli kolmesataa vuotta. Se on maapallon kokoinen!' },
+    fun:'🌀 Jupiterilla on myrsky, joka on kestänyt ainakin satayhdeksänkymmentä vuotta. Se on maapallon kokoinen!' },
   { id:'saturnus', name:'Saturnus', saturn:true, color:'#e0c060',
     g:'radial-gradient(circle at 33% 33%, #f5e8b0, #c8a840 45%, #886e18)',
     ringColor:'rgba(210,180,120,.75)', ringColor2:'rgba(180,145,80,.3)',
@@ -370,7 +375,7 @@ const PLANETS = [
 
 const QUIZ = [
   { emoji:'🪐', q:'Millä planeetalla on upeat renkaat?', opts:['Jupiterilla','Saturnuksella','Maalla','Marsilla'], c:1, ex:'Oikein! Saturnuksella on kauniit renkaat jäästä ja kivistä! 🪐' },
-  { emoji:'🔴', q:'Miksi Mars on punainen?', opts:['Se on tulessa','Siellä on paljon ruostetta','Se on hyvin kuuma','Se on kirsikkapunainen'], c:1, ex:'Juuri niin! Marsin maaperässä on raustaoksidia eli ruostetta! 🦀' },
+  { emoji:'🔴', q:'Miksi Mars on punainen?', opts:['Se on tulessa','Siellä on paljon ruostetta','Se on hyvin kuuma','Se on kirsikkapunainen'], c:1, ex:'Juuri niin! Marsin maaperässä on rautaoksidia eli ruostetta! 🦀' },
   { emoji:'☀️', q:'Mikä on aurinkokuntamme suurin tähti?', opts:['Maa','Jupiter','Aurinko','Kuu'], c:2, ex:'Aivan! Aurinko on niin suuri, että siihen mahtuisi miljoona Maata! ☀️' },
   { emoji:'🚀', q:'Millä planeetalla ihmiset asuvat?', opts:['Marsilla','Venuksella','Maalla','Kuulla'], c:2, ex:'Tietysti Maalla! Se on ainoa planeetta, jossa tiedämme olevan elämää! 🌍' },
   { emoji:'🌀', q:'Mikä on aurinkokuntamme suurin planeetta?', opts:['Saturnus','Uranus','Neptunus','Jupiter'], c:3, ex:'Oikein! Jupiter on niin iso, että kaikki muut planeetat mahtuisivat sen sisään! 🌀' },
